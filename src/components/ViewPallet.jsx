@@ -828,7 +828,7 @@ console.log("sent:", err.config?.data);
                         </View>
                     }
 
-                    {(palletRemoveEntered && binPalletData.length > 0) && <View style={{ backgroundColor: '#2b2b2b', borderRadius: rs(10), padding: rs(10), marginTop: rs(10), marginBottom: rs(15)}}>
+                    {(palletRemoveEntered && binPalletData.length > 0) && <View style={{ backgroundColor: '#2b2b2b', borderRadius: rs(10), padding: rs(10), marginTop: rs(10), marginBottom: rs(75)}}>
                         {(!binPalletIndex && binPalletIndex != 0) && binPalletData.map((item, i) => {
                                     const isPickFirst = pickFirstBinPallet.has(i);
                                     return <TouchableOpacity 
@@ -859,6 +859,7 @@ console.log("sent:", err.config?.data);
                                         </View>
                                     </TouchableOpacity>})
                             }
+                            
                             <View>
                                 {(binPalletIndex >= 0 && showRemoveItems) && <View>
                                         <Text style={{ color: '#b4b4b4'}}>{binPalletData[binPalletIndex].description}</Text>

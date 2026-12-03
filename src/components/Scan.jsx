@@ -462,7 +462,7 @@ const Scan = ({ navigation }) => {
           />
         </TouchableOpacity> */}
 
-        <Text style={[styles.scanText, { fontSize: rs(12) }]}>Version 3.2 (Bin App)</Text>
+        <Text style={[styles.scanText, { fontSize: rs(12) }]}>Version 3.2.1 (Bin App)</Text>
 
         <View style={styles.scanBox}>
           <TextInput
