@@ -197,11 +197,17 @@ const ViewPallet = ({}) => {
                 setBinPalletData(response.data.palletDetailData);
             } else {
                 console.log("itemsByPallet Failed: ", response.data.reason);
+                setBinPalletEntered(false);
+                setBinPalletItem("");
+                setBinPallet("");
                 setErrMsg(response.data.reason);
                 setErrVisible(true);
             }
         } catch (err) {
             console.log("itemsByPallet error: ", err.message);
+            setBinPalletEntered(false);
+            setBinPalletItem("");
+            setBinPallet("");
             setErrMsg(err.message);
             setErrVisible(true);
         }
@@ -221,9 +227,17 @@ const ViewPallet = ({}) => {
                 // setModalVisible(true);
             } else {
                 console.log("itemsByPallet Failed: ", response.data.reason);
+                setPalletRemoveEntered(false);
+                setRemovePalletItem("");
+                setErrMsg(response.data.reason);
+                setErrVisible(true);
             }
         } catch (err) {
             console.log("itemsByPallet error: ", err.message);
+            setPalletRemoveEntered(false);
+            setRemovePalletItem("");
+            setErrMsg(err.message);
+            setErrVisible(true);
         }
     }
 
@@ -248,17 +262,19 @@ const ViewPallet = ({}) => {
 
             } else {
                 console.log("itemsByBin failed: ", response.data.reason);
-                setErrMsg(response.data.reason);
-                setErrVisible(true);
+                setBinPalletEntered(false);
                 setBinPalletItem("");
                 setBinPallet("");
+                setErrMsg(response.data.reason);
+                setErrVisible(true);
             }
         } catch (err) {
             console.log("itemsByBin error: ", err.message);
-            setErrMsg(err.message);
-            setErrVisible(true);
+            setBinPalletEntered(false);
             setBinPalletItem("");
             setBinPallet("");
+            setErrMsg(err.message);
+            setErrVisible(true);
         }
     }
 
@@ -358,6 +374,7 @@ console.log("sent:", err.config?.data);
                         setRemoveVisible(true);
                     } else {
                         console.log("removeFromPallet failed: ", response.data);
+                        setRemoveBinPallet("");
                         setErrMsg(response.data.reason);
                         setErrVisible(true);
                     }
@@ -388,12 +405,14 @@ console.log("sent:", err.config?.data);
                         setRemoveVisible(true);
                     } else {
                         console.log("removeFromPallet failed: ", response.data);
+                        setRemoveBinPallet("");
                         setErrMsg(response.data.reason);
                         setErrVisible(true);
                     }
                 }
             } catch (err) {
                 console.log("transferToPallet error: ", err.message);
+                setRemoveBinPallet("");
                 setErrMsg(err.message);
                 setErrVisible(true);
             }
@@ -561,12 +580,11 @@ console.log("sent:", err.config?.data);
                     <Text style={{color: '#fff', textAlign: 'center', fontWeight: 'bold', fontSize: rs(20)}}>{errMsg}</Text>
                     <View style={{backgroundColor: '#ff0000', width: rs(100), padding: rs(10), borderRadius: rs(8), marginHorizontal: 'auto', marginTop: rs(20)}}>
                         <TouchableOpacity onPress={() => {
-                            if (binPalletEntered && binPallet.length && binPalletData.length === 0) {
-                                setBinPallet("");
-                                setBinPalletItem("");
-                            }
-                            setBinPalletEntered(false);
-                            setRemoveBinPallet("");
+                            // if (binPalletEntered && binPallet.length && binPalletData.length === 0) {
+                            //     setBinPallet("");
+                            //     setBinPalletItem("");
+                            // }
+                            // setBinPalletEntered(false);
                             setErrMsg("");
                             setErrVisible(false);
                         }}>
@@ -755,7 +773,7 @@ console.log("sent:", err.config?.data);
                                 showSoftInputOnFocus={false} 
                                 submitBehavior="submit"
                                 autoFocus={true}
-                                // value={bin} 
+                                value={removePalletItem} 
                                 onChangeText={(text) => {
                                     // setBin(text);
                                     setRemovePalletItem(text);
