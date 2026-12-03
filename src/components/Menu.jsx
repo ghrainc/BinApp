@@ -72,7 +72,7 @@ const Menu = ({ navigation }) => {
                     </TouchableOpacity>
                     <Text style={[styles.label, { fontSize: rs(14), marginTop: rs(8) }]}>Restocking</Text>
                 </View>
-                {/* <View style={[styles.menuItem, { maxWidth: wp(60), marginBottom: rs(10) }]}>
+                <View style={[styles.menuItem, { maxWidth: wp(60), marginBottom: rs(10) }]}>
                     <TouchableOpacity
                         style={[
                             styles.iconButton,
@@ -84,7 +84,7 @@ const Menu = ({ navigation }) => {
                         <Image source={shelf} style={{ width: rs(64), height: rs(64) }} />
                     </TouchableOpacity>
                     <Text style={[styles.label, { fontSize: rs(14), marginTop: rs(8) }]}>View Pallet</Text>
-                </View> */}
+                </View>
                 <View style={[styles.menuItem, { maxWidth: wp(60), marginBottom: rs(10) }]}>
                     <TouchableOpacity
                         style={[
