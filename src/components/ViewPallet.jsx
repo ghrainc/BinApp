@@ -301,9 +301,13 @@ const ViewPallet = ({}) => {
                 setModalVisible(true);
             } else {
                 console.log("transferToPallet failed: ", response.data);
+                setErrMsg(response.data.reason);
+                setErrVisible(true);
             }
         } catch (err) {
             console.log("transferToPallet error: ", err.message);
+            setErrMsg(err.message);
+            setErrVisible(true);
         }
     }
 
