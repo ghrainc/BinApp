@@ -109,6 +109,8 @@ const ViewPallet = ({}) => {
 
     const [isPallet, setIsPallet] = useState();
 
+    const [submitting, setSubmitting] = useState(false);
+
     const currentDate = new Date;
     const [defaultDate, setDefaultDate] = useState(Date.now());
     const [selectedYear, setSelectedYear] = useState(currentDate.getFullYear());
@@ -287,6 +289,9 @@ const ViewPallet = ({}) => {
                 quantity: qtyInput,
                 employeeId: employeeID,
             });
+        if (submitting) return;
+        setSubmitting(true);
+
         try {
             const response = await axios.post("http://192.168.2.165:81/api/Pallet/transferPalletItem", {
                 token: 'Yh2k7QSu4l8CZg5p6X3Pna9L0Miy4D3Bvt0JVr87UcOj69Kqw5R2Nmf4FWs03Hdx',
@@ -306,8 +311,10 @@ const ViewPallet = ({}) => {
             }
         } catch (err) {
             console.log("transferToPallet error: ", err.message);
-            setErrMsg(err.message);
+            setErrMsg(err.code === 'ECONNABORTED' ? "Server didn't respond – try again" : err.message);
             setErrVisible(true);
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -891,15 +898,17 @@ console.log("sent:", err.config?.data);
                                             <Text style={{ color: '#b4b4b4', fontWeight: 'bold'}}>SKU: {binPalletData[binPalletIndex].sku}</Text>
                                         </View>
                                         <View style={{display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around'}}>
-                                            <TouchableOpacity style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} onPress={() => {
-                                                setQtyInput(prevQty => {
-                                                    if (prevQty <= 1) {
-                                                        return 1;
-                                                    } else {
-                                                        console.log("decrease qty: ", prevQty);
-                                                        return prevQty - 1;
-                                                    }
-                                                })
+                                            <TouchableOpacity 
+                                                style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} 
+                                                onPress={() => {
+                                                    setQtyInput(prevQty => {
+                                                        if (prevQty <= 1) {
+                                                            return 1;
+                                                        } else {
+                                                            console.log("decrease qty: ", prevQty);
+                                                            return prevQty - 1;
+                                                        }
+                                                    })
                                             }}><Text style={[styles.qtyBtnText, { fontSize: rs(30) }]}>-</Text></TouchableOpacity>
                                             <TextInput 
                                                 // ref={binInputRef}
@@ -916,7 +925,9 @@ console.log("sent:", err.config?.data);
                                                     }
                                                 }}   
                                             />
-                                            <TouchableOpacity style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} onPress={() => {
+                                            <TouchableOpacity 
+                                            style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} 
+                                            onPress={() => {
                                                 setQtyInput(prevQty => {
                                                     return prevQty += 1;
                                                 })
@@ -1030,16 +1041,20 @@ console.log("sent:", err.config?.data);
                                         </View>
                                 </View>
                                 <View style={{display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around'}}>
-                                    <TouchableOpacity style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} onPress={() => {
-                                        setQtyInput(prevQty => {
-                                            if (prevQty <= 1) {
-                                                return 1;
-                                            } else {
-                                                console.log("decrease qty: ", prevQty);
-                                                return prevQty - 1;
-                                            }
-                                        })
-                                    }}><Text style={[styles.qtyBtnText, { fontSize: rs(30) }]}>-</Text></TouchableOpacity>
+                                    <TouchableOpacity 
+                                        style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} 
+                                        onPress={() => {
+                                            setQtyInput(prevQty => {
+                                                if (prevQty <= 1) {
+                                                    return 1;
+                                                } else {
+                                                    console.log("decrease qty: ", prevQty);
+                                                    return prevQty - 1;
+                                                }
+                                            })
+                                        }}>
+                                        <Text style={[styles.qtyBtnText, { fontSize: rs(30) }]}>-</Text>
+                                    </TouchableOpacity>
                                     <TextInput 
                                         // ref={binInputRef}
                                         style={[styles.qtyInput, { color: '#fff', textAlign: 'center', padding: rs(10), width: wp(45), maxWidth: rs(200) }]}
@@ -1055,18 +1070,23 @@ console.log("sent:", err.config?.data);
                                             }
                                         }}   
                                     />
-                                    <TouchableOpacity style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} onPress={() => {
+                                    <TouchableOpacity 
+                                    style={[styles.qtyBtn, { width: rs(50), height: rs(50), backgroundColor: '#363636', borderWidth: 1, borderRadius: rs(10), borderColor: '#5a5a5a' }]} 
+                                    onPress={() => {
                                         setQtyInput(prevQty => {
                                             return prevQty += 1;
                                         })
-                                    }}><Text style={[styles.qtyBtnText, { fontSize: rs(30) }]}>+</Text></TouchableOpacity>
+                                    }}>
+                                        <Text style={[styles.qtyBtnText, { fontSize: rs(30) }]}>+</Text>
+                                    </TouchableOpacity>
                                 </View>
                                 {isPallet === true && <TouchableOpacity 
-                                    style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10)}}>
-                                    <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}
+                                    style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10)}}
+                                    disabled={submitting}
                                     onPress={() => {
                                         transferToPallet();
-                                    }}>Add to Pallet</Text>
+                                    }}>
+                                    <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}>Add to Pallet</Text>
                                 </TouchableOpacity>}
 
                                 {isPallet === false && <View>
