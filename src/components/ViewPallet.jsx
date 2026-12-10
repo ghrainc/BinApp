@@ -849,11 +849,11 @@ console.log("sent:", err.config?.data);
                                 }
                                 {
                                     (palletToMergeData && palletToMergeData.length > 0) && <TouchableOpacity 
-                                style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10), marginBottom: rs(80)}}>
-                                <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}
+                                style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10), marginBottom: rs(80)}}
                                 onPress={() => {
                                     mergePallets();
-                                }}>Merge Pallets #{palletId} & #{mergePalletId}</Text>
+                                }}>
+                                <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}>Merge Pallets #{palletId} & #{mergePalletId}</Text>
                             </TouchableOpacity>
                                 }
                         </View>
@@ -954,8 +954,7 @@ console.log("sent:", err.config?.data);
                                                 }
                                         }}/>
                                         <TouchableOpacity 
-                                            style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10)}}>
-                                            <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}
+                                            style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10)}}
                                             onPress={() => {
                                                 console.log("remove PRIMARY: ", binPalletData[binPalletIndex].primaryBin);
                                                 console.log("remove SECONDARY: ", binPalletData[binPalletIndex].secondaryBin);
@@ -971,7 +970,8 @@ console.log("sent:", err.config?.data);
                                                     setErrMsg("Enter a valid location");
                                                     setErrVisible(true);
                                                 }
-                                            }}>Remove from Pallet</Text>
+                                            }}>
+                                            <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}>Remove from Pallet</Text>
                                         </TouchableOpacity>
                                 </View>}
                             </View>                            
@@ -1104,11 +1104,11 @@ console.log("sent:", err.config?.data);
                                             [selected]: {selected: true}
                                         }}/>
                                     <TouchableOpacity 
-                                        style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10), marginBottom: rs(40)}}>
-                                        <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}
+                                        style={{backgroundColor: '#1D9E75', width: '90%', padding: rs(10), borderRadius: rs(10), marginHorizontal: 'auto', marginTop: rs(10), marginBottom: rs(40)}}
                                         onPress={() => {
                                             transferToBin();
-                                        }}>Add to Bin</Text>
+                                        }}>
+                                        <Text style={{color: 'white', textAlign: 'center', fontWeight: 'bold'}}>Add to Bin</Text>
                                     </TouchableOpacity>
                                 </View>}
                            </View>}
