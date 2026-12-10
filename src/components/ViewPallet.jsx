@@ -523,6 +523,7 @@ console.log("sent:", err.config?.data);
 
     return (
         <ImageBackground source={ghraDark} resizeMode='contain' style={styles.backgroundImage}>
+            <Text style={{color: '#fff', fontSize: rs(30), textAlign: 'center'}}>View Pallet</Text>
             <Modal
                 animationType="slide"
                 transparent={true}
@@ -659,6 +660,7 @@ console.log("sent:", err.config?.data);
                                                 setQtyInput(0);
                                             } else if (showMerge) {
                                                 setShowMerge(false);
+                                                setMergePalletEntered(false);
                                                 setPalletToMergeData([]);
                                             } else {
                                                 router.push('/view_pallet');
